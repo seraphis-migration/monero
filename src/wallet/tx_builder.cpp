@@ -1382,13 +1382,8 @@ pending_tx make_pending_carrot_tx(const carrot::CarrotTransactionProposalV1 &tx_
 
     // collect key_images string
     std::stringstream key_images_string;
-    for (std::size_t i = 0; i < sorted_input_key_images.size(); ++i)
-    {
-        const crypto::key_image &ki = sorted_input_key_images.at(i);
-        if (i)
-            key_images_string << ' ';
-        key_images_string << ki;
-    }
+    for (const crypto::key_image &ki : sorted_input_key_images)
+        key_images_string << '<' << ki << "> ";
 
     // calculate change_dst index based whether 2-out tx has a dummy output
     // change_dst is set to dummy in 2-out self-send, otherwise last self-send
