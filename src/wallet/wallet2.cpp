@@ -3677,8 +3677,7 @@ void wallet2::process_parsed_blocks(const uint64_t start_height, const uint64_t 
     const cryptonote::transaction &tx;
     size_t tx_output_idx;
   };
-  std::vector<tx_scan_params> scan_jobs;
-  scan_jobs.reserve(num_txes);
+  std::deque<tx_scan_params> scan_jobs;
   size_t tx_output_idx = 0;
   for (size_t i = start_parsed_block_i; i < blocks.size(); ++i)
   {
